@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Courier New", monospace;
+  --font-display: "Arial Black", Arial, sans-serif;
+  --font-playfair: Georgia, "Times New Roman", serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes cloudDriftA {
+  from {
+    transform: translate3d(-2.5%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(2.5%, 0, 0);
+  }
+}
+
+@keyframes heroTitleReveal {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes heroSupportReveal {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cloud-drift {
+  animation: cloudDriftA 45s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-title-reveal {
+  display: inline-block;
+  animation: heroTitleReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.hero-support-reveal {
+  animation: heroSupportReveal 0.8s ease 0.45s both;
+}
+
+@keyframes wordmarkFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.wordmark-float {
+  animation: wordmarkFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cloud-drift,
+  .hero-title-reveal,
+  .hero-support-reveal,
+  .wordmark-float,
+  .gentle-float {
+    animation: none;
+  }
+}
